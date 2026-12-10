@@ -1,1 +1,3 @@
-f=require('fs'),e=process.env,I=e.MAKEFUN_INPUT_DIR||'/input',O=e.MAKEFUN_OUTPUT_DIR||'/output',i=f.readdirSync(I)[0],t=f.readFileSync(I+'/'+i,'utf8').split('\n').slice(1).map(l=>l.replace(/(.)\1*/g,(m,c)=>m.length+c)).join('\n');f.mkdirSync(O,{recursive:true});f.writeFileSync(O+'/'+i.slice(0,-2)+'out',t)
+const fs=require('fs'),f=fs.readdirSync('/input')[0]
+fs.mkdirSync('/output',{recursive:true})
+fs.writeFileSync('/output/'+f.slice(0,-3)+'.out',fs.readFileSync('/input/'+f,'utf8').trim().split('\n').slice(1).map(s=>s.replace(/(.)\1*/g,m=>m.length+m[0])).join('\n')+'\n')
